@@ -6,6 +6,13 @@ npm run dev        # http://localhost:5173   (add ?walk for the free camera tool
 npm run build      # production build in dist/
 ```
 
+The original Blender scene (`Beinspscene.zip`, ~900 MB) is attached to the **source-scene**
+release, not committed (too large for Git):
+
+```bash
+gh release download source-scene -R butchorpeza/beinspiration-web-glb -D ~/Downloads
+```
+
 Deploy to **Vercel**: push this folder to GitHub → "Add New Project" on vercel.com → it detects Vite
 (build `npm run build`, output `dist`). Or run `npx vercel` here.
 

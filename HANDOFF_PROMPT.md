@@ -33,10 +33,12 @@ globe lamp, wall shelves). No text on the page, only a thin loading bar.
 Stack: React 19 + Vite 8, @react-three/fiber 9, drei 10, postprocessing, GSAP ScrollTrigger + Lenis.
 Deploy target: Vercel (static Vite build, output `dist`).
 
-## Source material (NOT in the repo)
+## Source material (attached to the repo as a GitHub Release, not committed)
 
-- `~/Downloads/Beinspscene.zip` (~900 MB) → `Beinspiration_103.blend` + `Textures/` +
-  `Textures/Wood_Interior.FBX` + reference renders. If you don't have it, ask the user for it.
+- `Beinspscene.zip` (~900 MB) → `Beinspiration_103.blend` + `Textures/` +
+  `Textures/Wood_Interior.FBX` + reference renders. Download it with:
+  `gh release download source-scene -R butchorpeza/beinspiration-web-glb -D ~/Downloads`
+  (the user's original copy is also at `~/Downloads/Beinspscene.zip` on their Mac).
 - Unzip to a scratch folder `$S/src`; copy `pipeline/*.py` to `$S/scripts/`,
   `pipeline/fbx_texture_map.json` to `$S/mapjson.txt`, and `npm i sharp` in `$S/tools`.
 - Blender 5.1 at `/Applications/Blender.app`, Apple M2 GPU (Metal). Always run Blender with
