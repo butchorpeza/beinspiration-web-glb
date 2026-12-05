@@ -43,8 +43,7 @@ Deploy target: Vercel (static Vite build, output `dist`).
   `pipeline/fbx_texture_map.json` to `$S/mapjson.txt`, and `npm i sharp` in `$S/tools`.
 - Blender 5.1 at `/Applications/Blender.app`, Apple M2 GPU (Metal). Always run Blender with
   `-b --disable-autoexec`.
-- Licensing: the scene's texture paths suggest it came from a third-party interior-scene pack.
-  Keep the repo private unless the user confirms they have the rights to publish the assets.
+- Visibility: the user chose to keep this repo and the source-scene release public.
 
 ## Current state (as of this handoff)
 
