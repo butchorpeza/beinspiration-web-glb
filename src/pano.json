@@ -1,0 +1,4 @@
+{
+  "comment": "files: /pano/<state>_8k.webp (desktop) and _4k.webp (phones). yaw calibrated against the film's last frame.",
+  "yawOffsetDeg": -90
+}

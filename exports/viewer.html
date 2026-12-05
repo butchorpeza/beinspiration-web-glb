@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Beinspiration GLB viewer</title>
+<style>html,body{margin:0;height:100%;background:#222}#info{position:fixed;top:8px;left:8px;color:#eee;font:13px sans-serif}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><div id="info">loading…</div><script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const file=new URLSearchParams(location.search).get('f')||'beinspiration_web_1024.glb';
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(devicePixelRatio);r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;scene.background=new THREE.Color(0x222222);
+let cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.01,100);cam.position.set(2,1.5,2);
+const d=new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+const t0=performance.now();
+new GLTFLoader().setDRACOLoader(d).load(file,g=>{scene.add(g.scene);
+ if(g.cameras.length){const c=g.cameras[0];cam.position.copy(c.getWorldPosition(new THREE.Vector3()));cam.quaternion.copy(c.getWorldQuaternion(new THREE.Quaternion()));cam.fov=c.fov;}
+ const ctl=new OrbitControls(cam,r.domElement);const dir=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion);ctl.target.copy(cam.position).add(dir.multiplyScalar(2));ctl.update();window.cam=cam;window.scene=scene;window.ctl=ctl;
+ cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+ window.__ready={ms:Math.round(performance.now()-t0),tris:r.info.render.triangles};
+ document.getElementById('info').textContent=file+' loaded in '+window.__ready.ms+' ms';
+},undefined,e=>{document.getElementById('info').textContent='ERROR '+e;window.__err=String(e)});
+(function loop(){requestAnimationFrame(loop);r.render(scene,cam)})();
+</script></body></html>

@@ -1,0 +1,23 @@
+{
+  "maps": [
+    {
+      "url": "/lightmaps/LM_0.webp",
+      "urlLow": "/lightmaps/LM_0_1k.webp",
+      "scale": 6.81436
+    },
+    {
+      "url": "/lightmaps/LM_1.webp",
+      "urlLow": "/lightmaps/LM_1_1k.webp",
+      "scale": 6.24465
+    },
+    {
+      "url": "/lightmaps/LM_2.webp",
+      "urlLow": "/lightmaps/LM_2_1k.webp",
+      "scale": 12.32835
+    }
+  ],
+  "intensity": 1,
+  "envIntensity": 1,
+  "envMap": "/env/room_probe.hdr",
+  "exposure": 1
+}
